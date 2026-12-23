@@ -20,41 +20,38 @@
     }
     button,input,select,textarea { font:inherit; color:inherit; }
     button { cursor:pointer; }
-    .app { min-height:100vh; display:grid; grid-template-columns:300px minmax(0,760px); justify-content:center; gap:28px; padding:28px; }
+    .app { width:min(900px,calc(100% - 48px)); min-height:100vh; margin:0 auto; padding:38px 0 54px; }
     .panel {
-      height:max-content; position:sticky; top:28px; background:rgba(255,255,255,.92);
-      border:1px solid rgba(223,227,232,.9); border-radius:20px; padding:22px;
-      box-shadow:0 10px 30px rgba(31,42,55,.06);
+      height:auto; display:flex; align-items:center; justify-content:space-between; gap:20px;
+      margin-bottom:16px; padding:0; background:transparent; border:0; box-shadow:none;
     }
-    .brand { display:flex; align-items:center; gap:12px; margin-bottom:18px; }
-    .brand-mark { width:42px; height:42px; border-radius:12px; display:grid; place-items:center; background:var(--brand); color:#fff; font-weight:800; }
-    .brand h1 { margin:0; font-size:18px; }
-    .brand p { margin:2px 0 0; color:var(--muted); font-size:12px; }
-    .actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-    .btn { min-height:46px; border-radius:12px; border:1px solid var(--line); background:#fff; padding:10px 12px; font-weight:700; }
-    .btn.primary { grid-column:1/-1; color:#fff; border-color:var(--brand); background:var(--brand); }
+    .brand { display:none; }
+    .actions { display:flex; gap:10px; margin-left:auto; }
+    .btn { min-height:44px; border-radius:999px; border:1.5px solid #4f5c6a; background:#fff; padding:9px 20px; font-weight:700; }
+    .btn.primary { color:#fff; border-color:#4f5c6a; background:#4f5c6a; }
+    .btn.primary:hover { background:#3f4a56; border-color:#3f4a56; }
     .btn:hover { transform:translateY(-1px); box-shadow:0 7px 16px rgba(31,42,55,.08); }
     .btn:focus-visible,.field input:focus,.field textarea:focus,.field select:focus { outline:3px solid rgba(35,119,125,.18); border-color:var(--brand-2); }
-    .status { margin:16px 2px 0; color:var(--muted); font-size:13px; line-height:1.6; }
+    .status { margin:0; color:var(--muted); font-size:14px; line-height:1.6; white-space:nowrap; }
     .sheet-wrap { min-width:0; }
     .sheet {
       background:var(--surface); border-radius:18px; box-shadow:var(--shadow);
-      min-height:900px; overflow:hidden;
+      min-height:720px; overflow:hidden;
     }
     .sheet-head {
-      min-height:112px; display:flex; align-items:flex-end; justify-content:center; gap:12px;
-      padding:28px 38px 18px; border-bottom:1px solid var(--line);
+      min-height:112px; display:flex; align-items:center; justify-content:center; gap:12px;
+      padding:24px 38px 12px;
     }
     .sheet-head select {
-      width:auto; max-width:330px; height:48px; border:0; border-bottom:1px solid transparent;
-      background:transparent; font-size:27px; font-weight:800; padding:4px 32px 4px 4px;
+      width:auto; max-width:330px; height:48px; border:0;
+      background:transparent; font-size:30px; font-weight:800; padding:4px 32px 4px 4px;
     }
     .sheet-head h2 { margin:0 0 5px; font-size:27px; white-space:nowrap; }
     .sheet-body { padding:24px 38px 36px; }
-    .kind { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; border:0; padding:5px; margin:0 0 20px; background:var(--soft); border-radius:12px; }
+    .kind { display:grid; grid-template-columns:repeat(3,1fr); gap:0; border:0; padding:5px; margin:0 0 20px; background:#f0f1f3; border-radius:999px; }
     .kind label { min-height:42px; display:flex; align-items:center; justify-content:center; border-radius:9px; cursor:pointer; font-weight:700; color:var(--muted); }
     .kind input { position:absolute; opacity:0; pointer-events:none; }
-    .kind label:has(input:checked) { background:var(--brand); color:#fff; box-shadow:0 4px 10px rgba(22,93,99,.18); }
+    .kind label:has(input:checked) { background:#606977; color:#fff; box-shadow:0 4px 10px rgba(31,42,55,.12); border-radius:999px; }
     .field-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
     .field { display:block; }
     .field span,.row-label { display:block; margin-bottom:7px; color:var(--muted); font-size:13px; font-weight:800; }
@@ -84,10 +81,11 @@
     .toast { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); z-index:20; display:flex; gap:12px; align-items:center; border-radius:999px; background:#252a30; color:#fff; padding:8px 10px 8px 18px; box-shadow:0 12px 30px rgba(0,0,0,.18); }
     .toast button { border:0; border-radius:999px; background:#fff; color:#252a30; min-height:36px; padding:7px 12px; font-weight:800; }
     [hidden] { display:none!important; }
+    .print-only { display:none; }
     @media(max-width:900px) {
       .app { grid-template-columns:1fr; padding:16px; gap:14px; }
-      .panel { position:static; display:grid; grid-template-columns:1fr auto; align-items:center; }
-      .brand { margin:0; }.actions { width:360px; }.status { grid-column:1/-1; }
+      .panel { position:static; display:flex; align-items:center; }
+      .actions { width:auto; }.status { grid-column:auto; }
     }
     @media(max-width:620px) {
       .app { padding:8px; }
@@ -106,14 +104,32 @@
     }
     @media print {
       @page { size:A4 portrait; margin:0; }
-      html,body { background:#fff; }
-      .app { display:block; padding:0; }
-      .panel { display:none!important; }
-      .sheet-wrap { width:210mm; height:297mm; }
-      .sheet { width:210mm; min-height:297mm; border-radius:0; box-shadow:none; }
-      .sheet-head { min-height:38mm; }
-      .sheet-body { padding:8mm 12mm 10mm; }
-      .errors,.toast { display:none!important; }
+      html,body { margin:0; padding:0; background:#fff; color:#333; }
+      .app { display:none!important; }
+      .toast { display:none!important; }
+      .print-only { display:block; width:190mm; margin:10mm auto 0; font-size:10pt; line-height:1.35; }
+      .print-title { display:flex; justify-content:center; align-items:baseline; gap:8mm; min-height:16mm; color:#111; font-size:18pt; font-weight:700; }
+      .print-title-company:empty { display:none; }
+      .print-table { width:100%; table-layout:fixed; border-collapse:collapse; border:1.2pt solid #545960; }
+      .print-table td { border:0.6pt solid #c5c8cc; padding:2mm; vertical-align:middle; }
+      .print-table .print-kind td { height:9mm; text-align:center; }
+      .print-table .print-info td { height:11mm; }
+      .print-table .print-label { width:10%; text-align:center; background:#eff0f1; color:#555b62; font-weight:500; }
+      .print-table .print-name-label { width:10%; }
+      .print-table .print-name-value { width:23%; }
+      .print-table .print-dept-label { width:10%; }
+      .print-table .print-dept-value { width:23%; }
+      .print-table .print-date-label { width:10%; }
+      .print-table .print-date-value { width:24%; }
+      .print-table .print-why { height:46mm; white-space:pre-wrap; vertical-align:middle; padding:4mm 3mm; }
+      .print-table .print-note { height:13mm; white-space:pre-wrap; }
+      .print-table .print-amount { height:16mm; font-size:17pt; font-weight:700; color:#545960; }
+      .print-table .print-approval-title { height:8mm; background:#eff0f1; font-weight:700; text-align:center; letter-spacing:.6em; }
+      .print-table .print-sign-wrap { padding:0; }
+      .print-sign-grid { width:100%; table-layout:fixed; border-collapse:collapse; }
+      .print-sign-grid td { width:25%; text-align:center; }
+      .print-sign-grid.labels td { height:8mm; background:#eff0f1; }
+      .print-sign-grid.signatures td { height:22mm; vertical-align:top; }
     }
   </style>
 </head>
@@ -183,6 +199,29 @@
       </article>
     </main>
   </div>
+  <section class="print-only" aria-hidden="true">
+    <header class="print-title"><span class="print-title-company" id="print-company"></span><span>現金請款單</span></header>
+    <table class="print-table">
+      <tbody>
+        <tr class="print-kind">
+          <td colspan="2"><span id="print-kind-expense">□</span> 費用報銷</td>
+          <td colspan="2"><span id="print-kind-petty">□</span> 零用金撥補</td>
+          <td colspan="2"><span id="print-kind-other">□</span> 其他</td>
+        </tr>
+        <tr class="print-info">
+          <td class="print-label print-name-label">請款人</td><td class="print-name-value" id="print-name"></td>
+          <td class="print-label print-dept-label">部門</td><td class="print-dept-value" id="print-dept"></td>
+          <td class="print-label print-date-label">申請日期</td><td class="print-date-value" id="print-date"></td>
+        </tr>
+        <tr><td class="print-label">請款事由</td><td class="print-why" colspan="5" id="print-why"></td></tr>
+        <tr><td class="print-label">備註</td><td class="print-note" colspan="5" id="print-note"></td></tr>
+        <tr><td class="print-label">請款金額</td><td class="print-amount" colspan="5" id="print-amount"></td></tr>
+        <tr><td class="print-approval-title" colspan="6">審 核</td></tr>
+        <tr><td class="print-sign-wrap" colspan="6"><table class="print-sign-grid labels"><tbody><tr><td>會計單位</td><td>審核</td><td>處級主管</td><td>領款人簽收</td></tr></tbody></table></td></tr>
+        <tr><td class="print-sign-wrap" colspan="6"><table class="print-sign-grid signatures"><tbody><tr><td></td><td></td><td></td><td></td></tr></tbody></table></td></tr>
+      </tbody>
+    </table>
+  </section>
   <div class="toast" id="toast" role="status" hidden><span id="toast-text"></span><button id="undo" hidden>復原</button></div>
 
   <script>
@@ -214,6 +253,19 @@
         .forEach(([id,text]) => { if(!String(state.f[id]||'').trim()) errors.push([id,text]); });
       return errors;
     }
+    function renderPrint(blank=false) {
+      const f=state.f, selected=blank ? '' : state.kind;
+      $('print-company').textContent=f.company || '';
+      $('print-name').textContent=blank ? '' : f.name || '';
+      $('print-dept').textContent=blank ? '' : f.dept || '';
+      $('print-date').textContent=blank ? '' : (f.date || '').replace(/-/g,'/');
+      $('print-why').textContent=blank ? '' : f.why || '';
+      $('print-note').textContent=blank ? '' : f.note || '';
+      $('print-amount').textContent='NT$ '+(blank ? '' : money(f.amt));
+      $('print-kind-expense').textContent=selected==='費用報銷' ? '☑' : '□';
+      $('print-kind-petty').textContent=selected==='零用金撥補' ? '☑' : '□';
+      $('print-kind-other').textContent=selected==='其他' ? '☑' : '□';
+    }
 
     document.querySelector('.sheet').addEventListener('input', e => {
       const el=e.target;
@@ -233,22 +285,18 @@
     };
 
     function printDocument(blank=false) {
-      if(blank) {
-        remember();
-        const old=state;
-        state={sample:false,kind:'',f:{company:old.f.company,date:today()}};
-        render();
-      }
       const errors=blank ? [] : check();
       if(errors.length) {
         $('error-list').innerHTML=errors.map(([id,text])=>`<li><button type="button" data-target="${id}">${text}</button></li>`).join('');
         $('errors').hidden=false; $('errors').scrollIntoView({block:'center',behavior:'smooth'});
         return;
       }
+      $('errors').hidden=true;
+      renderPrint(blank);
       document.title=blank?'現金請款單_空白表單':`現金請款單_${state.f.date}_${state.f.name||''}`;
       $('toast').hidden=true;
       setTimeout(()=>window.print(),100);
-      if(blank) setTimeout(()=>{state=JSON.parse(previous);render();document.title='現金請款單｜線上填寫與列印';save();},1000);
+      setTimeout(()=>{document.title='現金請款單｜線上填寫與列印';},1000);
     }
     $('print').onclick=()=>printDocument(false);
     $('blank').onclick=()=>printDocument(true);
